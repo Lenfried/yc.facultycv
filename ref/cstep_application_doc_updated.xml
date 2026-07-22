@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<object name="cstep_application_doc" meta_type="Dexterity FTI"
+   i18n:domain="plone" xmlns:i18n="http://xml.zope.org/namespaces/i18n">
+ <property name="title" i18n:translate="">CSTEP Application Doc</property>
+ <property name="description"
+    i18n:translate="">CSTEP Application Form for CSTEP Candidates</property>
+ <property name="icon_expr">string:file-earmark-text</property>
+ <property name="factory">cstep_application_doc</property>
+ <property
+    name="add_view_expr">string:${folder_url}/++add++cstep_application_doc</property>
+ <property name="link_target"></property>
+ <property name="immediate_view">view</property>
+ <property name="global_allow">False</property>
+ <property name="filter_content_types">True</property>
+ <property name="allowed_content_types"/>
+ <property name="allow_discussion">False</property>
+ <property name="default_view">view</property>
+ <property name="view_methods">
+  <element value="view"/>
+ </property>
+ <property name="default_view_fallback">False</property>
+ <property name="add_permission">cmf.AddPortalContent</property>
+ <property name="klass">plone.dexterity.content.Container</property>
+ <property name="behaviors">
+  <element value="plone.namefromtitle"/>
+ </property>
+ <property name="schema"></property>
+ <property
+    name="model_source">&lt;?xml version=&#x27;1.0&#x27; encoding=&#x27;utf8&#x27;?&gt;
+&lt;model xmlns:i18n=&quot;http://xml.zope.org/namespaces/i18n&quot;
+       xmlns:form=&quot;http://namespaces.plone.org/supermodel/form&quot;
+       xmlns:security=&quot;http://namespaces.plone.org/supermodel/security&quot;
+       xmlns:marshal=&quot;http://namespaces.plone.org/supermodel/marshal&quot;
+       xmlns:indexer=&quot;http://namespaces.plone.org/supermodel/indexer&quot;
+       xmlns:users=&quot;http://namespaces.plone.org/supermodel/users&quot;
+       xmlns:lingua=&quot;http://namespaces.plone.org/supermodel/lingua&quot;
+       xmlns=&quot;http://namespaces.plone.org/supermodel/schema&quot;&gt;
+
+    &lt;schema&gt;
+
+        &lt;field name=&quot;first_name&quot; type=&quot;zope.schema.TextLine&quot;&gt;
+            &lt;description&gt;First Name&lt;/description&gt;
+            &lt;title&gt;First Name&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;last_name&quot; type=&quot;zope.schema.TextLine&quot;&gt;
+            &lt;description&gt;Last Name&lt;/description&gt;
+            &lt;title&gt;Last Name&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;gender&quot; type=&quot;zope.schema.Choice&quot;&gt;
+            &lt;description&gt;Gender&lt;/description&gt;
+            &lt;title&gt;Gender&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+            &lt;values&gt;
+                &lt;element&gt;Female&lt;/element&gt;
+                &lt;element&gt;Male&lt;/element&gt;
+                &lt;element&gt;Non-binary&lt;/element&gt;
+            &lt;/values&gt;
+            &lt;form:widget type=&quot;z3c.form.browser.radio.RadioFieldWidget&quot;/&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;street_address&quot; type=&quot;zope.schema.TextLine&quot;&gt;
+            &lt;description&gt;Street Address&lt;/description&gt;
+            &lt;title&gt;Street Address&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;apartment_number&quot; type=&quot;zope.schema.TextLine&quot;&gt;
+            &lt;description&gt;Apartment Number&lt;/description&gt;
+            &lt;title&gt;Apartment Number&lt;/title&gt;
+            &lt;required&gt;False&lt;/required&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;city&quot; type=&quot;zope.schema.TextLine&quot;&gt;
+            &lt;description&gt;City&lt;/description&gt;
+            &lt;title&gt;City&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;state&quot; type=&quot;zope.schema.TextLine&quot;&gt;
+            &lt;description&gt;State&lt;/description&gt;
+            &lt;title&gt;State&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;zipcode&quot; type=&quot;zope.schema.TextLine&quot;&gt;
+            &lt;description&gt;Zipcode&lt;/description&gt;
+            &lt;title&gt;Zipcode&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;ethnicity&quot; type=&quot;zope.schema.Choice&quot;&gt;
+            &lt;description&gt;Ethnicity&lt;/description&gt;
+            &lt;title&gt;Ethnicity&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+            &lt;values&gt;
+                &lt;element&gt;Hispanic or Latino&lt;/element&gt;
+                &lt;element&gt;Black or African American&lt;/element&gt;
+                &lt;element&gt;Asian&lt;/element&gt;
+                &lt;element&gt;White&lt;/element&gt;
+                &lt;element&gt;American Indian or Native Alaskan&lt;/element&gt;
+                &lt;element&gt;Native Hawaiian or Pacific Islander&lt;/element&gt;
+                &lt;element&gt;Unknown&lt;/element&gt;
+            &lt;/values&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;household_size&quot; type=&quot;zope.schema.Choice&quot;&gt;
+            &lt;description&gt;Household Size&lt;/description&gt;
+            &lt;title&gt;Household Size&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+            &lt;values&gt;
+                &lt;element&gt;1&lt;/element&gt;
+                &lt;element&gt;2&lt;/element&gt;
+                &lt;element&gt;3&lt;/element&gt;
+                &lt;element&gt;4&lt;/element&gt;
+                &lt;element&gt;5&lt;/element&gt;
+                &lt;element&gt;6&lt;/element&gt;
+                &lt;element&gt;7&lt;/element&gt;
+                &lt;element&gt;8&lt;/element&gt;
+                &lt;element&gt;9 or more&lt;/element&gt;
+            &lt;/values&gt;
+            &lt;form:widget type=&quot;z3c.form.browser.radio.RadioFieldWidget&quot;/&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;household_income&quot; type=&quot;zope.schema.TextLine&quot;&gt;
+            &lt;description&gt;Household Income (Optional)&lt;/description&gt;
+            &lt;title&gt;Household Income (Optional)&lt;/title&gt;
+            &lt;required&gt;False&lt;/required&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;economically_disadvantaged&quot; type=&quot;zope.schema.Choice&quot;&gt;
+            &lt;description&gt;Are you Economically Disadvantaged? Select A or B if applicable.&lt;/description&gt;
+            &lt;title&gt;Are you Economically Disadvantaged? Select A or B if applicable.&lt;/title&gt;
+            &lt;required&gt;False&lt;/required&gt;
+            &lt;values&gt;
+                &lt;element&gt;A. Your family is the recipient of family assistance program aid or safety net assistance through the New York State Office of Temporary and Disability Assistance or a county department of social services; or is the recipient of family day-care payments through the New York State Office of Children and Family Services or a county department of social services. (Examples: SNAP/food stamps, public assistance, SSI, subsidized childcare/daycare assistance, or other social services assistance.)&lt;/element&gt;
+                &lt;element&gt;B. You are living with foster parents and no financial support is provided by your natural (biological) parents.&lt;/element&gt;
+            &lt;/values&gt;
+            &lt;form:widget type=&quot;z3c.form.browser.radio.RadioFieldWidget&quot;/&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;support_statement&quot; type=&quot;zope.schema.Text&quot;&gt;
+            &lt;description&gt;How would you express your need of, or would greatly benefit from, academic enrichment or support in the STEM areas?&lt;/description&gt;
+            &lt;title&gt;How would you express your need of, or would greatly benefit from, academic enrichment or support in the STEM areas?&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;classification&quot; type=&quot;zope.schema.Choice&quot;&gt;
+            &lt;description&gt;Classification:&lt;/description&gt;
+            &lt;title&gt;Classification:&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+            &lt;values&gt;
+                &lt;element&gt;Freshman&lt;/element&gt;
+                &lt;element&gt;Sophomore&lt;/element&gt;
+                &lt;element&gt;Junior&lt;/element&gt;
+                &lt;element&gt;Senior&lt;/element&gt;
+            &lt;/values&gt;
+            &lt;form:widget type=&quot;z3c.form.browser.radio.RadioFieldWidget&quot;/&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;major&quot; type=&quot;zope.schema.Choice&quot;&gt;
+            &lt;description&gt;Major:&lt;/description&gt;
+            &lt;title&gt;Major:&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+            &lt;values&gt;
+                &lt;element&gt;Accounting and Finance BS&lt;/element&gt;
+                &lt;element&gt;Aviation Management BS&lt;/element&gt;
+                &lt;element&gt;Chemistry BA/BS&lt;/element&gt;
+                &lt;element&gt;Computer Science BS&lt;/element&gt;
+                &lt;element&gt;Health Profession BS&lt;/element&gt;
+                &lt;element&gt;Information Systems Management BS&lt;/element&gt;
+                &lt;element&gt;Mathematics BA/BS&lt;/element&gt;
+                &lt;element&gt;Nursing BS&lt;/element&gt;
+                &lt;element&gt;Occupational Therapy BS/MS&lt;/element&gt;
+                &lt;element&gt;Physics BS&lt;/element&gt;
+                &lt;element&gt;Social Work BS/MS&lt;/element&gt;
+                &lt;element&gt;Other&lt;/element&gt;
+            &lt;/values&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;major_other&quot; type=&quot;zope.schema.TextLine&quot;&gt;
+            &lt;description&gt;If you selected &#x27;Other&#x27; for Major, please specify.&lt;/description&gt;
+            &lt;title&gt;Other Major&lt;/title&gt;
+            &lt;required&gt;False&lt;/required&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;gpa&quot; type=&quot;zope.schema.TextLine&quot;&gt;
+            &lt;description&gt;GPA&lt;/description&gt;
+            &lt;title&gt;GPA&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;degree_certification_pursued&quot; type=&quot;zope.schema.Choice&quot;&gt;
+            &lt;description&gt;Type of Degee Currently / Certification Being Pursued&lt;/description&gt;
+            &lt;title&gt;Type of Degee Currently / Certification Being Pursued&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+            &lt;values&gt;
+                &lt;element&gt;Associates&lt;/element&gt;
+                &lt;element&gt;Bachelors&lt;/element&gt;
+                &lt;element&gt;Masters&lt;/element&gt;
+            &lt;/values&gt;
+            &lt;form:widget type=&quot;z3c.form.browser.radio.RadioFieldWidget&quot;/&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;emplid&quot; type=&quot;zope.schema.TextLine&quot;&gt;
+            &lt;description&gt;EMPLID:&lt;/description&gt;
+            &lt;title&gt;EMPLID:&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;email&quot; type=&quot;zope.schema.TextLine&quot;&gt;
+            &lt;description&gt;Email:&lt;/description&gt;
+            &lt;title&gt;Email:&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;phone_number&quot; type=&quot;zope.schema.TextLine&quot;&gt;
+            &lt;description&gt;Phone Number:&lt;/description&gt;
+            &lt;title&gt;Phone Number:&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;ny_resident&quot; type=&quot;zope.schema.Bool&quot;&gt;
+            &lt;description&gt;Are you a resident of NY State?&lt;/description&gt;
+            &lt;title&gt;Are you a resident of NY State?&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+            &lt;form:widget type=&quot;z3c.form.browser.radio.RadioFieldWidget&quot;/&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;consent&quot; type=&quot;zope.schema.Choice&quot;&gt;
+            &lt;description&gt;Consent:&lt;/description&gt;
+            &lt;title&gt;Consent:&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+            &lt;values&gt;
+                &lt;element&gt;I hereby confirm that the information provided is true and correct.&lt;/element&gt;
+            &lt;/values&gt;
+            &lt;form:widget type=&quot;z3c.form.browser.checkbox.CheckBoxFieldWidget&quot;/&gt;
+        &lt;/field&gt;
+
+        &lt;field name=&quot;email_consent&quot; type=&quot;zope.schema.Choice&quot;&gt;
+            &lt;description&gt;I agree to receive emails about educational programs, special offers, events, and other promotional information from York College.&lt;/description&gt;
+            &lt;title&gt;Email Consent&lt;/title&gt;
+            &lt;required&gt;True&lt;/required&gt;
+            &lt;values&gt;
+                &lt;element&gt;I agree to receive emails about educational programs, special offers, events, and other promotional information from York College.&lt;/element&gt;
+            &lt;/values&gt;
+            &lt;form:widget type=&quot;z3c.form.browser.checkbox.CheckBoxFieldWidget&quot;/&gt;
+        &lt;/field&gt;
+
+    &lt;/schema&gt;
+
+&lt;/model&gt;</property>
+ <property name="model_file"></property>
+ <property name="schema_policy">dexterity</property>
+ <alias from="(Default)" to="(dynamic view)"/>
+ <alias from="edit" to="@@edit"/>
+ <alias from="sharing" to="@@sharing"/>
+ <alias from="view" to="(selected layout)"/>
+ <action title="View" action_id="view" category="object" condition_expr=""
+    icon_expr="string:toolbar-action/view" link_target=""
+    url_expr="string:${object_url}" visible="True">
+  <permission value="View"/>
+ </action>
+ <action title="Edit" action_id="edit" category="object" condition_expr=""
+    icon_expr="string:toolbar-action/edit" link_target=""
+    url_expr="string:${object_url}/edit" visible="True">
+  <permission value="Modify portal content"/>
+ </action>
+</object>

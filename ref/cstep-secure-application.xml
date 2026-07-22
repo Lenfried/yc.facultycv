@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='utf8'?>
+<model xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+       xmlns:form="http://namespaces.plone.org/supermodel/form"
+       xmlns:security="http://namespaces.plone.org/supermodel/security"
+       xmlns:marshal="http://namespaces.plone.org/supermodel/marshal"
+       xmlns:indexer="http://namespaces.plone.org/supermodel/indexer"
+       xmlns:users="http://namespaces.plone.org/supermodel/users"
+       xmlns:lingua="http://namespaces.plone.org/supermodel/lingua"
+       xmlns="http://namespaces.plone.org/supermodel/schema">
+
+    <schema>
+
+        <field name="first_name" type="zope.schema.TextLine">
+            <description>First Name</description>
+            <title>First Name</title>
+            <required>True</required>
+        </field>
+
+        <field name="last_name" type="zope.schema.TextLine">
+            <description>Last Name</description>
+            <title>Last Name</title>
+            <required>True</required>
+        </field>
+
+        <field name="gender" type="zope.schema.Choice">
+            <description>Gender</description>
+            <title>Gender</title>
+            <required>True</required>
+            <values>
+                <element>Female</element>
+                <element>Male</element>
+                <element>Non-binary</element>
+            </values>
+            <form:widget type="z3c.form.browser.radio.RadioFieldWidget"/>
+        </field>
+
+        <field name="street_address" type="zope.schema.TextLine">
+            <description>Street Address</description>
+            <title>Street Address</title>
+            <required>True</required>
+        </field>
+
+        <field name="apartment_number" type="zope.schema.TextLine">
+            <description>Apartment Number</description>
+            <title>Apartment Number</title>
+            <required>False</required>
+        </field>
+
+        <field name="city" type="zope.schema.TextLine">
+            <description>City</description>
+            <title>City</title>
+            <required>True</required>
+        </field>
+
+        <field name="state" type="zope.schema.TextLine">
+            <description>State</description>
+            <title>State</title>
+            <required>True</required>
+        </field>
+
+        <field name="zipcode" type="zope.schema.TextLine">
+            <description>Zipcode</description>
+            <title>Zipcode</title>
+            <required>True</required>
+        </field>
+
+        <field name="ethnicity" type="zope.schema.Choice">
+            <description>Ethnicity</description>
+            <title>Ethnicity</title>
+            <required>True</required>
+            <values>
+                <element>Hispanic or Latino</element>
+                <element>Black or African American</element>
+                <element>Asian</element>
+                <element>White</element>
+                <element>American Indian or Native Alaskan</element>
+                <element>Native Hawaiian or Pacific Islander</element>
+                <element>Unknown</element>
+            </values>
+        </field>
+
+        <field name="household_size" type="zope.schema.Choice">
+            <description>Household Size</description>
+            <title>Household Size</title>
+            <required>True</required>
+            <values>
+                <element>1</element>
+                <element>2</element>
+                <element>3</element>
+                <element>4</element>
+                <element>5</element>
+                <element>6</element>
+                <element>7</element>
+                <element>8</element>
+                <element>9 or more</element>
+            </values>
+            <form:widget type="z3c.form.browser.radio.RadioFieldWidget"/>
+        </field>
+
+        <field name="household_income" type="zope.schema.TextLine">
+            <description>Household Income (Optional)</description>
+            <title>Household Income (Optional)</title>
+            <required>False</required>
+        </field>
+
+        <field name="economically_disadvantaged" type="zope.schema.Choice">
+            <description>Are you Economically Disadvantaged? Select A or B if applicable.</description>
+            <title>Are you Economically Disadvantaged? Select A or B if applicable.</title>
+            <required>False</required>
+            <values>
+                <element>A. Your family is the recipient of family assistance program aid or safety net assistance through the New York State Office of Temporary and Disability Assistance or a county department of social services; or is the recipient of family day-care payments through the New York State Office of Children and Family Services or a county department of social services. (Examples: SNAP/food stamps, public assistance, SSI, subsidized childcare/daycare assistance, or other social services assistance.)</element>
+                <element>B. You are living with foster parents and no financial support is provided by your natural (biological) parents.</element>
+            </values>
+            <form:widget type="z3c.form.browser.radio.RadioFieldWidget"/>
+        </field>
+
+        <field name="support_statement" type="zope.schema.Text">
+            <description>How would you express your need of, or would greatly benefit from, academic enrichment or support in the STEM areas?</description>
+            <title>How would you express your need of, or would greatly benefit from, academic enrichment or support in the STEM areas?</title>
+            <required>True</required>
+        </field>
+
+        <field name="classification" type="zope.schema.Choice">
+            <description>Classification:</description>
+            <title>Classification:</title>
+            <required>True</required>
+            <values>
+                <element>Freshman</element>
+                <element>Sophomore</element>
+                <element>Junior</element>
+                <element>Senior</element>
+            </values>
+            <form:widget type="z3c.form.browser.radio.RadioFieldWidget"/>
+        </field>
+
+        <field name="major" type="zope.schema.Choice">
+            <description>Major:</description>
+            <title>Major:</title>
+            <required>True</required>
+            <values>
+                <element>Accounting and Finance BS</element>
+                <element>Aviation Management BS</element>
+                <element>Chemistry BA/BS</element>
+                <element>Computer Science BS</element>
+                <element>Health Profession BS</element>
+                <element>Information Systems Management BS</element>
+                <element>Mathematics BA/BS</element>
+                <element>Nursing BS</element>
+                <element>Occupational Therapy BS/MS</element>
+                <element>Physics BS</element>
+                <element>Social Work BS/MS</element>
+                <element>Other</element>
+            </values>
+        </field>
+
+        <field name="major_other" type="zope.schema.TextLine">
+            <description>If you selected 'Other' for Major, please specify.</description>
+            <title>Other Major</title>
+            <required>False</required>
+        </field>
+
+        <field name="gpa" type="zope.schema.TextLine">
+            <description>GPA</description>
+            <title>GPA</title>
+            <required>True</required>
+        </field>
+
+        <field name="degree_certification_pursued" type="zope.schema.Choice">
+            <description>Type of Degee Currently / Certification Being Pursued</description>
+            <title>Type of Degee Currently / Certification Being Pursued</title>
+            <required>True</required>
+            <values>
+                <element>Associates</element>
+                <element>Bachelors</element>
+                <element>Masters</element>
+            </values>
+            <form:widget type="z3c.form.browser.radio.RadioFieldWidget"/>
+        </field>
+
+        <field name="emplid" type="zope.schema.TextLine">
+            <description>EMPLID:</description>
+            <title>EMPLID:</title>
+            <required>True</required>
+        </field>
+
+        <field name="email" type="zope.schema.TextLine">
+            <description>Email:</description>
+            <title>Email:</title>
+            <required>True</required>
+        </field>
+
+        <field name="phone_number" type="zope.schema.TextLine">
+            <description>Phone Number:</description>
+            <title>Phone Number:</title>
+            <required>True</required>
+        </field>
+
+        <field name="ny_resident" type="zope.schema.Bool">
+            <description>Are you a resident of NY State?</description>
+            <title>Are you a resident of NY State?</title>
+            <required>True</required>
+            <form:widget type="z3c.form.browser.radio.RadioFieldWidget"/>
+        </field>
+
+        <field name="consent" type="zope.schema.Choice">
+            <description>Consent:</description>
+            <title>Consent:</title>
+            <required>True</required>
+            <values>
+                <element>I hereby confirm that the information provided is true and correct.</element>
+            </values>
+            <form:widget type="z3c.form.browser.checkbox.CheckBoxFieldWidget"/>
+        </field>
+
+        <field name="email_consent" type="zope.schema.Choice">
+            <description>I agree to receive emails about educational programs, special offers, events, and other promotional information from York College.</description>
+            <title>Email Consent</title>
+            <required>True</required>
+            <values>
+                <element>I agree to receive emails about educational programs, special offers, events, and other promotional information from York College.</element>
+            </values>
+            <form:widget type="z3c.form.browser.checkbox.CheckBoxFieldWidget"/>
+        </field>
+
+    </schema>
+
+</model>
